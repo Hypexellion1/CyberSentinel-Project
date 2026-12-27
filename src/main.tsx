@@ -1,6 +1,7 @@
+import { Theme } from "./Practice";
 import { createRoot } from "react-dom/client";
 import {
-  BrowserRouter,
+  HashRouter,
   NavLink,
   Link,
   Routes,
@@ -192,6 +193,7 @@ function App() {
           <Database size={14} />
           Synthetic data
         </div>
+        <Theme />
       </header>
       {open && (
         <button
@@ -235,7 +237,7 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
+  <HashRouter>
     <App />
-  </BrowserRouter>,
+  </HashRouter>,
 );

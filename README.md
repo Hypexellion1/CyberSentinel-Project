@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The build type-checks the source and bundles static assets in dist/. Configure a static host to serve index.html for unknown application paths so refreshing a React Router route works.
+The build type-checks the source and bundles static assets in dist/. Hash routing keeps refreshes on the static Pages entry point. Use #/learning for the quiz. Reproduce the existing Pages build with `npm run build -- --base=/CyberSentinel-Project/`.
 
 ## Code tour
 
@@ -39,3 +39,11 @@ Add one routine event ID to Monday in src/data.ts. Predict which totals change b
 ## Artwork
 
 The globe illustration uses public-domain Natural Earth land outlines distributed by world-atlas. Its arcs and points are fictional.
+
+## Practice features
+
+src/Practice.tsx contains the theme toggle, a simulated dashboard feed and a three-level quiz. The feed loops over the original week every four seconds per record. Pause it to inspect rows. The weekly chart and logs stay fixed. Four practice modules offer feedback without affecting quiz scores.
+
+The theme and best completed score at each level use browser local storage when available. Changing levels resets the current attempt. No account is required.
+
+To check the interface, answer all three questions at each difficulty, retry and reload to confirm the best score remains. Toggle light mode, refresh and check the preference. Pause the feed for five seconds and confirm its counter stays fixed until resumed.

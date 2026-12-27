@@ -219,3 +219,101 @@ label {
     transition: none !important;
   }
 }
+.light body {
+  background: #eff5fc;
+  color: #102541;
+}
+.light
+  :is(
+    header,
+    aside,
+    .panel:not(.hero),
+    input[type="search"],
+    .btn:not(.primary)
+  ) {
+  background: #fff;
+  color: #142943;
+  border-color: #c8d7e9;
+}
+.light :is(nav a, small, footer, .text-slate-400, p):not(.hero *) {
+  color: #455c76;
+}
+.light nav a.active,
+.light nav a:hover,
+.light .btn:not(.primary):hover {
+  background: #e4f0ff;
+  color: #1055ac;
+}
+.light .hero {
+  color: white;
+}
+.light .text-blue-400,
+.light .text-blue-300 {
+  color: #145fbc;
+}
+.light .text-rose-300 {
+  color: #ad1943;
+}
+.light .text-amber-300 {
+  color: #884900;
+}
+.light details .text-cyan-300 {
+  color: #006777;
+}
+.light .card div span {
+  background: #132b49 !important;
+}
+.light .recharts-cartesian-axis-tick text {
+  fill: #334966;
+}
+.light .recharts-tooltip-wrapper {
+  color: white;
+}
+.light :focus-visible {
+  outline-color: #1573ca;
+}
+@media (max-width: 600px) {
+  header {
+    padding: 0 8px;
+    gap: 2px;
+  }
+  header button {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 44px;
+  }
+  header a svg,
+  header div svg {
+    display: none;
+  }
+  header a span {
+    font-size: 15px;
+  }
+  header div {
+    white-space: nowrap;
+    padding: 6px;
+  }
+  .panel:not(.hero) {
+    padding: 16px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .btn {
+    min-height: 44px;
+  }
+  summary {
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+  }
+  summary span:first-child {
+    display: inline-block;
+  }
+  aside {
+    overscroll-behavior: contain;
+  }
+  input[type="search"] {
+    font-size: 16px;
+  }
+}

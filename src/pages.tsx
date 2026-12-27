@@ -1,3 +1,4 @@
+import { Challenge, Replay } from "./Practice";
 import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import { events } from "./data";
@@ -5,27 +6,30 @@ const Chart = lazy(() => import("./Chart"));
 const alerts = events.filter((e) => e.level !== "Routine");
 function Dashboard() {
   return (
-    <section className="panel">
-      <h2>
-        {events.length} events · {alerts.length} alerts
-      </h2>
-      <p>
-        Daily event counts for one synthetic week, including routine activity.
-      </p>
-      <div className="my-6">
-        <Suspense fallback="Loading chart…">
-          <Chart />
-        </Suspense>
-      </div>
-      <div className="flex flex-wrap gap-3">
-        <Link to="/threats" className="btn primary">
-          Review alerts
-        </Link>
-        <Link className="btn" to="/logs">
-          Inspect logs
-        </Link>
-      </div>
-    </section>
+    <>
+      <Replay />
+      <section className="panel">
+        <h2>
+          {events.length} events · {alerts.length} alerts
+        </h2>
+        <p>
+          Daily event counts for one synthetic week, including routine activity.
+        </p>
+        <div className="my-6">
+          <Suspense fallback="Loading chart…">
+            <Chart />
+          </Suspense>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/threats" className="btn primary">
+            Review alerts
+          </Link>
+          <Link className="btn" to="/logs">
+            Inspect logs
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
 function Records({ threats = false }: { threats?: boolean }) {
@@ -116,6 +120,8 @@ function Quiz({
 function Learning() {
   return (
     <>
+      <Challenge />
+      <h2 className="mb-4">Practice modules</h2>
       <Quiz
         title="Interpreting alerts"
         lesson="A failed sign-in can result from a typing error. Check surrounding events before drawing conclusions."
@@ -126,6 +132,18 @@ function Learning() {
         title="Unexpected sign-in prompts"
         lesson="Deny unexpected approval prompts and report them through a trusted channel."
         question="Should you report a prompt you never requested?"
+        correct
+      />
+      <Quiz
+        title="Backup recovery"
+        lesson="A successful copy can still contain unreadable files. Restore a sample in an isolated test environment and verify its contents."
+        question="Is a backup success message enough to prove recovery will work?"
+        correct={false}
+      />
+      <Quiz
+        title="Protecting log data"
+        lesson="Keep timestamps and event types, but exclude passwords and session tokens. Sensitive logs can expose user accounts."
+        question="Should a session token be removed before sharing a log?"
         correct
       />
     </>
