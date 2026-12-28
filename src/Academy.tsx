@@ -206,9 +206,11 @@ export default function Academy() {
                     aria-label="Completed"
                   />
                 ) : (
-                  i + 1
+                  <span className="w-4 shrink-0 text-center tabular-nums">
+                    {i + 1}
+                  </span>
                 )}
-                {l.title}
+                <span>{l.title}</span>
               </Link>
             ))}
           </section>
