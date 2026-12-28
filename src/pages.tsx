@@ -120,6 +120,10 @@ function Quiz({
 function Learning() {
   return (
     <>
+      <Link className="panel card block mb-5" to="/academy">
+        <h2>CyberSentinel Academy →</h2>
+        <p>20 free courses · 60 interactive lessons</p>
+      </Link>
       <Challenge />
       <h2 className="mb-4">Practice modules</h2>
       <Quiz
@@ -233,12 +237,12 @@ function About() {
     </section>
   );
 }
-export const pages = [
-  Dashboard,
-  () => <Records threats />,
-  Learning,
-  Records,
-  Toolkit,
-  Research,
-  About,
-];
+export const pages = {
+  dashboard: Dashboard,
+  threats: () => <Records threats />,
+  learning: Learning,
+  logs: Records,
+  toolkit: Toolkit,
+  research: Research,
+  about: About,
+};

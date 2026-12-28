@@ -8,7 +8,7 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ShieldCheck,
   House,
@@ -30,6 +30,7 @@ import { pages } from "./pages";
 import "@fontsource-variable/inter";
 import "./style.css";
 
+const Academy = lazy(() => import("./Academy"));
 // One route catalog keeps sidebar labels and home shortcuts synchronized.
 const catalog = [
   ["", "Home", House, "", "#54abff"],
@@ -75,6 +76,13 @@ const catalog = [
     "Explore security standards and trusted research resources.",
     "#48d5ff",
   ],
+  [
+    "academy",
+    "CyberSentinel Academy",
+    GraduationCap,
+    "Explore 20 free courses and practice decisions in realistic scenarios.",
+    "#46d3ff",
+  ],
   ["about", "About", Info, "", "#54abff"],
 ] as const;
 function Sidebar({ close }: { close: () => void }) {
@@ -83,7 +91,7 @@ function Sidebar({ close }: { close: () => void }) {
       <nav aria-label="Main">
         {catalog.map(([url, title, Icon], i) => (
           <div key={url}>
-            {[0, 3, 7].includes(i) && (
+            {[0, 3, 8].includes(i) && (
               <small>
                 {i === 0 ? "Overview" : i === 3 ? "Resources" : "Project"}
               </small>
@@ -133,7 +141,7 @@ function Home() {
       </section>
       <h2 className="mt-8 mb-5">Explore the platform</h2>
       <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {catalog.slice(1, 7).map(([url, title, Icon, description, color]) => (
+        {catalog.slice(1, 8).map(([url, title, Icon, description, color]) => (
           <Link key={url} to={"/" + url} className="panel card group">
             <div className="flex justify-between">
               <span
@@ -162,8 +170,11 @@ function App() {
     window.scrollTo(0, 0);
     set(false);
     document.title =
-      (catalog.find(([u]) => "/" + u === pathname)?.[1] ?? "Missing page") +
-      " | CyberSentinel";
+      (catalog.find(
+        ([u]) =>
+          "/" + u === pathname ||
+          (u === "academy" && pathname.startsWith("/academy/")),
+      )?.[1] ?? "Missing page") + " | CyberSentinel";
   }, [pathname]);
   return (
     <div
@@ -208,8 +219,21 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          {catalog.slice(1).map(([url, title], i) => {
-            const Page = pages[i];
+          {catalog.slice(1).map(([url, title]) => {
+            if (url === "academy")
+              return (
+                <Route
+                  key={url}
+                  path="/academy/:courseId?/:step?"
+                  element={
+                    <Suspense fallback={<p>Loading Academy…</p>}>
+                      <Academy />
+                    </Suspense>
+                  }
+                />
+              );
+            if (!url) return null;
+            const Page = pages[url];
             return (
               <Route
                 key={url}

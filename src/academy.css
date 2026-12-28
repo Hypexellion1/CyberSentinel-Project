@@ -1,0 +1,59 @@
+.academy .academy-banner {
+  background:
+    radial-gradient(ellipse at top right, #124786, transparent 70%), #0b1c38;
+  color: white;
+  padding: clamp(20px, 3vw, 44px);
+}
+.academy .academy-banner p {
+  color: #c3d6ed;
+}
+.academy-banner h2 {
+  font-size: clamp(24px, 3vw, 42px);
+  letter-spacing: -0.04em;
+}
+.ringbox {
+  border-radius: 50%;
+  padding: 7px;
+}
+.ringbox div {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: #0c2143;
+  width: 116px;
+  height: 116px;
+  font-size: 13px;
+  color: #bfdcff;
+}
+.ringbox b {
+  font-size: 24px;
+  color: white;
+}
+.academy progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 8px;
+  accent-color: #349bff;
+}
+.academy .reading {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 72ch;
+}
+.academy article .btn {
+  margin-top: 12px;
+}
+.academy .btn:disabled {
+  cursor: default;
+}
+@media (max-width: 650px) {
+  .ringbox div {
+    width: 88px;
+    height: 88px;
+  }
+  .ringbox b {
+    font-size: 19px;
+  }
+}

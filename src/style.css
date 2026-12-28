@@ -317,3 +317,4 @@ label {
     font-size: 16px;
   }
 }
+aside nav a[href="#/academy"]{font-size:13px;gap:8px;padding-inline:10px}
