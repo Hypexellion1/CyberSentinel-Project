@@ -125,8 +125,10 @@ function Home() {
             <span>Protect.</span>
           </h1>
           <p className="max-w-[455px]">
-            Learn defensive cybersecurity through hands-on practice with
-            simulated threats and security events.
+            CyberSentinel is a free, student-built platform for learning how to
+            spot and respond to online threats. Explore 20 interactive courses,
+            test your skills with quizzes, and use simulated alerts and logs to
+            investigate suspicious activity.
           </p>
           <div className="flex gap-3 flex-wrap mt-7">
             <Link className="btn primary" to="/dashboard">
