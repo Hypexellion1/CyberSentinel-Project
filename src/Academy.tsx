@@ -1,3 +1,4 @@
+import { PrintButton } from "./Activities";
 import { useState, useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
@@ -301,6 +302,26 @@ export default function Academy() {
                 </Link>
               </div>
             )}
+            {!incomplete(course) && (
+              <section className="certificate print-sheet">
+                <GraduationCap size={36} aria-hidden="true" />
+                <p className="eyebrow">CyberSentinel Academy</p>
+                <h2>Certificate of completion</h2>
+                <h3>{course.title}</h3>
+                <p>
+                  All {course.lessons.length} lesson checks completed in this
+                  browser.
+                </p>
+                <p>
+                  Personal record of self-study · No identity verification,
+                  accreditation or professional qualification.
+                </p>
+                <p className="only-print">
+                  Learner _________________________ &nbsp; Date ______________
+                </p>
+                <PrintButton label="Print certificate or save PDF" />
+              </section>
+            )}
             <details className="references mt-6 border-t border-slate-500/40">
               <summary>Course sources and further reading</summary>
               <p>
@@ -389,7 +410,8 @@ export default function Academy() {
         ))}
       </div>
       <p className="my-4" role="status">
-        {visible.length} of 20 courses · Progress saved in this browser when
+        {visible.length} of 20 courses · Complete all checks in a course to
+        print a self-study certificate. Progress saved in this browser when
         available
       </p>
       {!visible.length && (

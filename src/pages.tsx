@@ -1,3 +1,7 @@
+import { Lab } from "./Activities";
+import { Protect, Help, Safety } from "./Protect";
+import { Community } from "./Community";
+import { ResearchLab } from "./Research";
 import { Challenge, Replay } from "./Practice";
 import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
@@ -189,6 +193,7 @@ function Toolkit() {
 function Research() {
   return (
     <div className="grid gap-4">
+      <ResearchLab />
       {[
         [
           "NIST Cybersecurity Framework",
@@ -225,6 +230,21 @@ function About() {
         events, device labels and alerts are fictional. The platform runs in
         your browser and has no connection to your devices or security systems.
       </p>
+      <h3>Five free divisions</h3>
+      <p>
+        Learn in Academy, investigate synthetic events in Security, review
+        suspicious requests in Protect, teach a workshop in Community or test an
+        idea in Research. No account is required.
+      </p>
+      <h3>Privacy</h3>
+      <p>
+        ScamGuard, assessments and research exercises use temporary choices.
+        Course progress, best quiz scores, saved careers and theme preferences
+        use this browser’s local storage when available. Clearing site data
+        removes these records. People sharing the browser profile may see them.
+        GitHub Pages hosts the site and external resources have their own
+        privacy practices.
+      </p>
       <h3>Try an investigation</h3>
       <p>
         Find the busiest day on the dashboard. Search for that day in the Log
@@ -238,6 +258,11 @@ function About() {
   );
 }
 export const pages = {
+  protect: Protect,
+  help: Help,
+  safety: Safety,
+  community: Community,
+  security: Lab,
   dashboard: Dashboard,
   threats: () => <Records threats />,
   learning: Learning,

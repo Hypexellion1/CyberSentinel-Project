@@ -26,10 +26,16 @@ import {
   Database,
   GraduationCap,
   BriefcaseBusiness,
+  Users,
+  LifeBuoy,
+  ShieldQuestion,
+  ListChecks,
+  Microscope,
 } from "lucide-react";
 import { pages } from "./pages";
 import "@fontsource-variable/inter";
 import "./style.css";
+import "./hubs.css";
 
 const Careers = lazy(() => import("./Careers"));
 const Academy = lazy(() => import("./Academy"));
@@ -40,7 +46,7 @@ const catalog = [
     "dashboard",
     "Security Dashboard",
     LayoutDashboard,
-    "Track security events and spot changes in activity over time.",
+    "Open the Security Dashboard to review simulated events and spot changes over time.",
     "#559eff",
   ],
   [
@@ -75,7 +81,7 @@ const catalog = [
     "research",
     "Research Center",
     FlaskConical,
-    "Explore security standards and trusted research resources.",
+    "Run a detection experiment, evaluate your learning and explore security standards.",
     "#48d5ff",
   ],
   [
@@ -92,23 +98,70 @@ const catalog = [
     "Explore 60 cybersecurity careers, project ideas and potential pathways.",
     "#67d5ff",
   ],
+  [
+    "protect",
+    "ScamGuard",
+    ShieldQuestion,
+    "Review suspicious messages privately with MailGuard and get clear next steps.",
+    "#45e5c4",
+  ],
+  [
+    "community",
+    "Community",
+    Users,
+    "Print a 15-minute safety workshop for your family, classroom or organization.",
+    "#bf9aff",
+  ],
+  [
+    "security",
+    "Investigation Lab",
+    Microscope,
+    "Investigate a synthetic week of security events and test your judgment.",
+    "#48ceff",
+  ],
+  [
+    "help",
+    "Emergency Guidance",
+    LifeBuoy,
+    "Find immediate steps after sharing information, sending money or losing account access.",
+    "#ff9e9e",
+  ],
+  [
+    "safety",
+    "Digital Safety Check",
+    ListChecks,
+    "Turn your everyday security habits into a personal action plan.",
+    "#ffc580",
+  ],
   ["about", "About", Info, "", "#54abff"],
 ] as const;
+const divisions: [string, Array<(typeof catalog)[number][0]>][] = [
+  ["", [""]],
+  ["Academy", ["academy", "learning", "careers"]],
+  ["Security", ["dashboard", "security", "threats", "logs", "toolkit"]],
+  ["Protect", ["protect", "help", "safety"]],
+  ["Community", ["community"]],
+  ["Research", ["research"]],
+  ["Project", ["about"]],
+];
 function Sidebar({ close }: { close: () => void }) {
   return (
     <aside>
       <nav aria-label="Main">
-        {catalog.map(([url, title, Icon], i) => (
-          <div key={url}>
-            {[0, 3, 9].includes(i) && (
-              <small>
-                {i === 0 ? "Overview" : i === 3 ? "Resources" : "Project"}
-              </small>
-            )}
-            <NavLink to={"/" + url} onClick={close}>
-              <Icon size={19} />
-              {title}
-            </NavLink>
+        {divisions.map(([name, urls]) => (
+          <div key={name}>
+            {name && <small>{name}</small>}
+            {urls.map((url) => {
+              const [, title, Icon] = catalog.find(
+                (entry) => entry[0] === url,
+              )!;
+              return (
+                <NavLink key={url} to={"/" + url} onClick={close}>
+                  <Icon size={18} />
+                  {url === "community" ? "Workshop Guides" : title}
+                </NavLink>
+              );
+            })}
           </div>
         ))}
       </nav>
@@ -119,6 +172,28 @@ function Sidebar({ close }: { close: () => void }) {
     </aside>
   );
 }
+const divisionTitles: Record<string, string> = {
+  academy: "CyberSentinel Academy",
+  dashboard: "CyberSentinel Security",
+  protect: "CyberSentinel Protect",
+  community: "CyberSentinel Community",
+  research: "CyberSentinel Research",
+};
+const homeOrder = [
+  "academy",
+  "dashboard",
+  "protect",
+  "community",
+  "research",
+  "help",
+  "safety",
+  "security",
+  "learning",
+  "logs",
+  "threats",
+  "toolkit",
+  "careers",
+];
 function Home() {
   return (
     <>
@@ -152,24 +227,27 @@ function Home() {
       </section>
       <h2 className="mt-8 mb-5">Explore the platform</h2>
       <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {catalog.slice(1, 9).map(([url, title, Icon, description, color]) => (
-          <Link key={url} to={"/" + url} className="panel card group">
-            <div className="flex justify-between">
-              <span
-                className="rounded-xl p-2.5"
-                style={{ color, background: color + "18" }}
-              >
-                <Icon size={23} />
-              </span>
-              <ArrowUpRight
-                className="text-slate-400 group-hover:text-cyan-300"
-                size={19}
-              />
-            </div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </Link>
-        ))}
+        {catalog
+          .filter(([url]) => url && url !== "about")
+          .sort((a, b) => homeOrder.indexOf(a[0]) - homeOrder.indexOf(b[0]))
+          .map(([url, title, Icon, description, color]) => (
+            <Link key={url} to={"/" + url} className="panel card group">
+              <div className="flex justify-between">
+                <span
+                  className="rounded-xl p-2.5"
+                  style={{ color, background: color + "18" }}
+                >
+                  <Icon size={23} />
+                </span>
+                <ArrowUpRight
+                  className="text-slate-400 group-hover:text-cyan-300"
+                  size={19}
+                />
+              </div>
+              <h3>{divisionTitles[url] || title}</h3>
+              <p>{description}</p>
+            </Link>
+          ))}
       </div>
     </>
   );
@@ -178,8 +256,15 @@ function App() {
   const [open, set] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => {
+    const wide = matchMedia("(min-width:1024px)");
+    const reset = () => set(false);
+    wide.addEventListener("change", reset);
+    return () => wide.removeEventListener("change", reset);
+  }, []);
+  useEffect(() => {
     window.scrollTo(0, 0);
     set(false);
+    document.getElementById("content")?.focus({ preventScroll: true });
     document.title =
       (catalog.find(
         ([u]) =>
@@ -192,6 +277,16 @@ function App() {
         if (e.key === "Escape") set(false);
       }}
     >
+      <a
+        className="skip"
+        href={"#" + pathname}
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("content")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <header>
         <button
           className="lg:hidden"
@@ -226,7 +321,7 @@ function App() {
       <div className={open ? "" : "hidden lg:block"}>
         <Sidebar close={() => set(false)} />
       </div>
-      <main>
+      <main id="content" tabIndex={-1} inert={open}>
         <Routes>
           <Route path="/" element={<Home />} />
           {catalog.slice(1).map(([url, title]) => {
@@ -262,7 +357,13 @@ function App() {
                 path={"/" + url}
                 element={
                   <>
-                    <h2 className="mb-6">{title}</h2>
+                    {![
+                      "security",
+                      "community",
+                      "protect",
+                      "help",
+                      "safety",
+                    ].includes(url) && <h2 className="mb-6">{title}</h2>}
                     <Page />
                   </>
                 }

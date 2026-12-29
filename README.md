@@ -55,3 +55,27 @@ Open #/academy for 20 free courses with 120 lessons. Search lesson text or filte
 src/courses.ts contains the lesson text and answer pairs. src/Academy.tsx handles navigation, filters and progress. Course IDs and lesson positions identify saved progress, so keep them stable when editing content. The browser stores completed paths and the most recent course in cs.academy.v1. Clearing site data removes progress. There is no account or cross-device sync.
 
 For a practice sequence, take Security Log Analysis, inspect Friday in the Log Analyzer and complete the school portal capstone. Distinguish what the records establish from what still requires verification.
+
+## Community resources and research
+
+All five divisions use hash routes under the existing Pages base. No new package, account service or analytics provider is required.
+
+| Division | Where to start | Try this |
+| --- | --- | --- |
+| Academy | #/academy | Complete all six checks in one course. Open a lesson in that course to print a personal certificate. |
+| Security | #/security | Review the fictional Friday timeline in the Investigation Lab and check it against #/logs. |
+| Protect | #/protect | Select cues in MailGuard, then compare the advice with #/help and the action plan in #/safety. |
+| Community | #/community | Select an audience and print a workshop. The suggested response is included even if collapsed. |
+| Research | #/research | Change the threshold, try the private before/after activity and inspect the evidence checklist. |
+
+### Privacy and interpretation
+
+ScamGuard uses observations selected by the visitor. It does not accept message contents, fetch URLs, authenticate senders, contact banks or classify a message as safe. Advice is educational. The emergency guide links to US resources with geographic labels. Local emergency numbers, organizations and consumer protections vary.
+
+The new checklists and learning evaluation use component state only. Audience selection appears in the shareable workshop URL. Printed or saved copies are managed by the visitor. The app does not send assessment results to a server. The hosting provider and any external sites operate under their own policies. The Academy certificate reflects existing local progress. Anyone with control of the browser profile can alter it. It is an unverified self-study record.
+
+The detection experiment in src/Research.tsx uses twelve hand-labeled synthetic windows independent of the dashboard. Its predictions use an inclusive threshold. At 3 expect 5 true positives, 2 false positives and 1 false negative. At 5 expect 3, 1 and 3 respectively. At 9 precision is undefined. Do not use this fixture to set production alert policies. The practice evaluation is an individual exercise with different questions before and after the lesson. Neither activity estimates population outcomes. No participant data or impact statistics are included.
+
+### Release checks
+
+Build with the Pages base above. Check all message channels and the empty selection, verify an answer change clears stale guidance and confirm the new tools leave no responses in browser storage. Test keyboard navigation, both themes and narrow screens. Print a guide, the impact checklist and a completed course certificate. Verify each printout excludes navigation and unrelated content. Repeat the Academy progress and Career Explorer checks after changes to shared navigation.
