@@ -57,3 +57,51 @@
     font-size: 19px;
   }
 }
+.academy .exercise {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border-left: 3px solid #409aff;
+  background: #348bff12;
+}
+.academy .exercise h3 {
+  margin-top: 8px;
+}
+.academy .lesson,
+.academy .syllabus {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.academy .lesson .btn {
+  line-height: 1.55;
+}
+.academy .lesson .reading {
+  max-width: 68ch;
+}
+.academy .lesson-menu {
+  display: grid;
+  gap: 4px;
+}
+.academy .lesson-menu .btn {
+  margin: 0;
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .academy .lesson-menu {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .academy .academy-banner .ringbox div {
+    width: 100px;
+    height: 100px;
+  }
+  .academy .academy-banner .ringbox b {
+    font-size: 18px;
+  }
+  .academy .lesson .reading {
+    font-size: 16px;
+  }
+  .academy .exercise {
+    padding: 14px;
+  }
+}

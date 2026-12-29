@@ -122,7 +122,7 @@ function Learning() {
     <>
       <Link className="panel card block mb-5" to="/academy">
         <h2>CyberSentinel Academy →</h2>
-        <p>20 free courses · 60 interactive lessons</p>
+        <p>20 free courses · 120 interactive lessons</p>
       </Link>
       <Challenge />
       <h2 className="mb-4">Practice modules</h2>

@@ -50,7 +50,7 @@ To check the interface, answer all three questions at each difficulty, retry and
 
 ## CyberSentinel Academy
 
-Open #/academy for 20 free short courses. Search lesson text or filter by difficulty and completion. Each course has three lessons with fictional decisions, randomized choice order, feedback and unlimited retries. A correct answer marks that lesson complete. Review completed lessons at any time. These are self-study checks, not professional credentials.
+Open #/academy for 20 free courses with 120 lessons. Search lesson text or filter by difficulty and completion. Each course has six lessons with fictional decisions, randomized choice order, feedback and unlimited retries. A correct answer marks that lesson complete. Review completed lessons at any time. Each lesson includes a reflection exercise with optional reasoning. Course references appear below the knowledge check. These are self-study checks, not professional credentials.
 
 src/courses.ts contains the lesson text and answer pairs. src/Academy.tsx handles navigation, filters and progress. Course IDs and lesson positions identify saved progress, so keep them stable when editing content. The browser stores completed paths and the most recent course in cs.academy.v1. Clearing site data removes progress. There is no account or cross-device sync.
 

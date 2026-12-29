@@ -68,6 +68,30 @@ function read() {
     return { done: new Set<string>(), last: 1 };
   }
 }
+const lessonCount = courses.reduce((n, c) => n + c.lessons.length, 0);
+function Exercise({ lesson }: { lesson: Course["lessons"][number] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="exercise">
+      <div className="font-semibold text-sm tracking-wide text-blue-400">
+        Think it through
+      </div>
+      <h3>{lesson.prompt}</h3>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="reasoning"
+        className="btn"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Hide reasoning" : "Reveal reasoning"}
+      </button>
+      <p id="reasoning" className="reading mt-4" hidden={!open}>
+        {lesson.explanation}
+      </p>
+    </section>
+  );
+}
 function Decision({
   lesson,
   pass,
@@ -81,6 +105,9 @@ function Decision({
   const choices = [lesson.answer, lesson.alternative];
   return (
     <div className="mt-6 border-t border-slate-500/40 pt-2">
+      <div className="text-sm font-semibold text-blue-400 mt-4">
+        Check your understanding
+      </div>
       <h3>{lesson.question}</h3>
       {(reversed ? choices.reverse() : choices).map((option) => (
         <button
@@ -164,7 +191,17 @@ export default function Academy() {
         filter === level(c.id) ||
         (filter === "In progress" && count(c) > 0 && incomplete(c)) ||
         (filter === "Completed" && !incomplete(c))) &&
-      [c.title, c.summary, ...c.lessons.flatMap((l) => [l.title, l.body])]
+      [
+        c.title,
+        c.summary,
+        ...c.lessons.flatMap((l) => [
+          l.title,
+          l.body,
+          l.example,
+          l.prompt,
+          l.question,
+        ]),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -188,36 +225,54 @@ export default function Academy() {
         {notice}
         <h2 className="my-5">{course.title}</h2>
         <div className="grid xl:grid-cols-[260px_1fr] gap-5 items-start">
-          <section className="panel">
+          <section className="panel syllabus">
             <p>
-              {level(course.id)} · {count(course)} of 3 complete
+              {level(course.id)} · {count(course)} of {course.lessons.length}{" "}
+              complete
             </p>
-            {course.lessons.map((l, i) => (
-              <Link
-                key={i}
-                to={path(course.id, i)}
-                className={"btn " + (i === index ? "primary" : "")}
-                aria-current={i === index ? "step" : undefined}
-              >
-                {done.has(path(course.id, i)) ? (
-                  <CheckCircle2
-                    className="shrink-0"
-                    size={16}
-                    aria-label="Completed"
-                  />
-                ) : (
-                  <span className="w-4 shrink-0 text-center tabular-nums">
-                    {i + 1}
-                  </span>
-                )}
-                <span>{l.title}</span>
-              </Link>
-            ))}
+            <progress
+              className="mb-4"
+              max={course.lessons.length}
+              value={count(course)}
+              aria-label="Course progress"
+            />
+            <div className="lesson-menu">
+              {course.lessons.map((l, i) => (
+                <Link
+                  key={i}
+                  to={path(course.id, i)}
+                  className={"btn " + (i === index ? "primary" : "")}
+                  aria-current={i === index ? "step" : undefined}
+                >
+                  {done.has(path(course.id, i)) ? (
+                    <CheckCircle2
+                      className="shrink-0"
+                      size={16}
+                      aria-label="Completed"
+                    />
+                  ) : (
+                    <span className="w-4 shrink-0 text-center tabular-nums">
+                      {i + 1}
+                    </span>
+                  )}
+                  <span>{l.title}</span>
+                </Link>
+              ))}
+            </div>
           </section>
-          <article className="panel">
-            <p>Lesson {index + 1} of 3 · Synthetic scenario</p>
+          <article key={key} className="panel lesson">
+            <p>
+              Lesson {index + 1} of {course.lessons.length} · Synthetic scenario
+            </p>
             <h2 className="my-3">{lesson.title}</h2>
             <p className="reading">{lesson.body}</p>
+            {lesson.example && (
+              <>
+                <h3>Worked example</h3>
+                <p className="reading">{lesson.example}</p>
+              </>
+            )}
+            <Exercise lesson={lesson} />
             <Decision
               key={key}
               lesson={lesson}
@@ -246,6 +301,22 @@ export default function Academy() {
                 </Link>
               </div>
             )}
+            <details className="references mt-6 border-t border-slate-500/40">
+              <summary>Course sources and further reading</summary>
+              <p>
+                These references cover the course concepts. The practice
+                scenarios and numbers are fictional.
+              </p>
+              <ul>
+                {course.resources.map((r) => (
+                  <li key={r.url} className="my-3">
+                    <a href={r.url} className="underline text-blue-400">
+                      {r.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </article>
         </div>
       </div>
@@ -257,7 +328,7 @@ export default function Academy() {
         <div>
           <div className="flex gap-2 text-cyan-300 text-sm items-center">
             <GraduationCap />
-            20 free courses · No sign-up
+            20 free courses · {lessonCount} lessons · No sign-up
           </div>
           <h2 className="mt-3">CyberSentinel Academy</h2>
           <p>
@@ -276,11 +347,16 @@ export default function Academy() {
           className="ringbox"
           style={{
             background:
-              "conic-gradient(#39def9 " + total * 6 + "deg,#264364 0)",
+              "conic-gradient(#39def9 " +
+              (total / lessonCount) * 360 +
+              "deg,#264364 0)",
           }}
         >
           <div>
-            <b>{total}/60</b>Lessons
+            <b>
+              {total}/{lessonCount}
+            </b>
+            Lessons
           </div>
         </div>
       </section>
@@ -344,10 +420,14 @@ export default function Academy() {
               <p className="mb-5">{c.summary}</p>
               <div className="mt-auto">
                 <p>
-                  {count(c)}/3 lessons ·{" "}
+                  {count(c)}/{c.lessons.length} lessons ·{" "}
                   {!incomplete(c) ? "Review" : count(c) ? "Resume" : "Start"}
                 </p>
-                <progress aria-label={c.title} max={3} value={count(c)} />
+                <progress
+                  aria-label={c.title}
+                  max={c.lessons.length}
+                  value={count(c)}
+                />
               </div>
             </Link>
           );
